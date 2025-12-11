@@ -1,0 +1,172 @@
+Campus Live Announcements – Technical Documentation By Abduljabar Asaju
+1. Overview
+Campus Live Announcements is a modern digital noticeboard designed for universities and educational institutions. It enables real-time communication, structured announcements, and AI-powered summarization, providing an efficient and accessible way for students and faculty to stay updated on campus events and academic notifications.
+This documentation describes the system architecture, features, technology stack, authentication model, API design, and deployment workflow.
+
+2. How to Access the Admin Dashboard
+To maintain simplicity and prevent unauthorized access, the admin dashboard is intentionally hidden behind an interactive gateway on the landing page.
+Access Instruction (IMPORTANT)
+On the landing page, locate the highlighted text section:
+“Powered by AI • Real-time Updates • Accessible Design”
+Click exactly on that text to enter the Admin Login Portal.
+After clicking, the admin authentication screen will appear.
+Default Admin Credentials
+•	Username: admin
+•	Password: password123
+
+
+3. System Features
+Announcement Features
+•	Real-time updates (auto-refresh every 30 seconds)
+•	Category grouping (Academic, Events, General)
+•	Image upload and rendering
+•	Event date and calendar support
+•	Search and filtering
+•	Detailed modal view for each announcement
+AI-Powered Features
+•	Automatic summarization for long announcements
+•	On-demand summary generation in admin dashboard
+•	Configurable OpenAI integration
+Admin Tools
+•	Secure login with session-based authentication
+•	Create, edit, delete announcements
+•	Upload and manage announcement images
+•	View statistics and activity insights
+Design & UX
+•	Glassmorphic interface
+•	Responsive layout
+•	Framer Motion animations
+•	Accessible semantic markup and ARIA roles
+
+4. Technology Stack
+Frontend
+•	React 18
+•	TypeScript
+•	Vite
+•	Tailwind CSS (custom configuration)
+•	Framer Motion
+•	Wouter (routing)
+•	TanStack Query (React Query)
+•	Radix UI + shadcn/ui components
+•	Lucide React icons
+•	date-fns
+Backend
+•	Node.js
+•	Express.js
+•	TypeScript
+•	Multer (file uploads)
+•	bcrypt (password hashing)
+•	Express-session (session management)
+•	JSON-based file storage
+•	Zod validation
+•	OpenAI API
+Development Tools
+•	ESLint
+•	TypeScript Compiler
+•	Vitest (optional)
+
+5. System Architecture
+Frontend Architecture
+The client is a single-page application organized using:
+•	Functional React components
+•	Shared schema types (from /shared)
+•	TanStack Query for all server interactions
+•	Wouter for minimal, fast routing
+•	Modular component structure:
+o	components/
+o	pages/
+o	hooks/
+o	lib/
+Backend Architecture
+The backend uses a modular Express setup:
+•	routes.ts – All API endpoints
+•	storage.ts – JSON-based persistence
+•	simpleAuth.ts – Authentication logic
+•	app.ts – Express configuration
+•	index-prod.ts – Production server
+•	Uploads stored in the uploads/ directory
+
+6. Authentication Model
+The application uses session-based authentication:
+Login Flow
+1.	Admin enters username/password
+2.	/api/login validates credentials
+3.	Session is created and stored in memory
+4.	Protected endpoints require a valid session
+Key Endpoints
+•	POST /api/login
+•	POST /api/logout
+•	GET /api/auth/user
+Session Settings
+•	Memory store (1-week expiry)
+•	Uses SESSION_SECRET for signing
+
+7. API Documentation
+Announcements
+Method	Endpoint	Description
+GET	/api/announcements	Fetch all announcements
+GET	/api/announcements/:id	Fetch by ID
+POST	/api/announcements	Create announcement (admin only)
+PUT	/api/announcements/:id	Update announcement (admin only)
+DELETE	/api/announcements/:id	Delete announcement (admin only)
+AI
+Method	Endpoint	Description
+POST	/api/summarize	AI summary using OpenAI API
+Authentication
+Method	Endpoint
+POST	/api/login
+POST	/api/logout
+GET	/api/auth/user
+
+8. AI Integration
+AI is implemented using the OpenAI API.
+Capabilities
+•	Auto-generate summary for long content
+•	Manual summary generation
+•	Graceful fallback when key is missing
+Requirements
+Set OPENAI_API_KEY in .env.
+
+9. Environment Variables
+Variable	Description
+PORT	Server port
+ADMIN_USERNAME	Admin login
+ADMIN_PASSWORD	Admin password
+ADMIN_PASSWORD_HASH	Optional pre-hashed password
+SESSION_SECRET	Session key
+OPENAI_API_KEY	OpenAI key
+
+10. Project Structure
+CampusLiveAnnouncements/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   ├── App.tsx
+│   │   └── main.tsx
+├── server/
+│   ├── app.ts
+│   ├── routes.ts
+│   ├── storage.ts
+│   ├── simpleAuth.ts
+│   ├── index.ts
+│   └── index-prod.ts
+├── shared/
+│   └── schema.ts
+├── uploads/
+├── db.json
+├── package.json
+└── README.md
+
+11. Color Palette
+Category Colors
+•	Academic: Blue → Cyan
+•	Events: Purple → Pink
+•	General: Emerald → Teal
+UI Colors
+•	Glassmorphic transparency
+•	White/gray overlays (40% opacity)
+•	Gradient category backgrounds
+
